@@ -1,7 +1,3 @@
-"""Prototype Flask: klasifikasi alfabet BISINDO (MobileNetV2).
-Jalankan: python app.py  ->  buka http://127.0.0.1:5000
-Taruh best_model_bisindo.keras dan class_names.json di folder 'model/'.
-"""
 import io, json, os
 import numpy as np
 from flask import Flask, jsonify, render_template, request

@@ -10,6 +10,7 @@ Mudrafy is an AI-powered web application that recognizes static hand sign alphab
 - [How It Works](#how-it-works)
 - [Tech Stack](#tech-stack)
 - [Preview](#preview)
+- [Demo Video](#demo-video)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
 - [Model Information](#model-information)
@@ -53,6 +54,14 @@ Mudrafy is an AI-powered web application that recognizes static hand sign alphab
 ### Alphabet Guide
 
 ![Mudrafy Alphabet Guide](assets/screenshots/alphabet-guide.png)
+
+## Demo Video
+
+Watch the demonstration video to see how the application recognizes BISINDO alphabet letters, displays prediction results, and validates uploaded file formats.
+
+The demonstration video is presented in Indonesian.
+
+[Watch the Demo Video](https://drive.google.com/file/d/11yBPT7ts0132csAzd95_DHR8KHN11tXp/view?usp=sharing)
 
 ## Getting Started
 

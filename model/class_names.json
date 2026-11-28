@@ -1,0 +1,38 @@
+{
+  "best_strategy_cross_bg": "E3",
+  "deployed_model": "E3_SkenarioA",
+  "val_macro_f1": 0.8805,
+  "img_size": [
+    224,
+    224
+  ],
+  "preprocessing": "tf.keras.applications.mobilenet_v2.preprocess_input ([-1, 1])",
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ]
+}

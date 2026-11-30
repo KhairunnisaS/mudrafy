@@ -2,7 +2,7 @@
 
 **Recognize Hand Sign Letters with AI**
 
-Mudrafy is an AI-powered web application that recognizes static hand sign alphabet letters from A to Z using image classification. Users can upload a hand gesture photo or capture one directly through their browser. The application analyzes the image using a trained MobileNetV2 model and displays the three most likely matching letters along with their softmax probability scores.
+Mudrafy is an an AI-powered web application that recognizes static hand sign alphabet letters from A to Z using image classification. Users can upload a hand gesture photo or capture one directly through their browser. The application analyzes the image using a trained MobileNetV2 model and displays the three most likely matching letters along with their softmax probability scores.
 
 ## Table of Contents
 

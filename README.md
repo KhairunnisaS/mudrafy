@@ -1,8 +1,9 @@
+
 # Mudrafy
 
 **Recognize Hand Sign Letters with AI**
 
-Mudrafy is an AI-powered web application that recognizes static hand sign alphabet letters from A to Z using image classification. Users can upload a hand gesture photo or capture one directly through their browser. The application analyzes the image using a trained MobileNetV2 model and displays the three most likely matching letters along with their softmax probability scores.
+Mudrafy is an AI-powered web application that recognizes static Indonesian Sign Language (BISINDO) alphabet letters from A to Z using image classification. Users can upload a hand gesture photo or capture one directly through their browser. The application analyzes the image using a trained MobileNetV2 model and displays the three most likely matching letters along with their softmax probability scores.
 
 ## Table of Contents
 
@@ -19,19 +20,21 @@ Mudrafy is an AI-powered web application that recognizes static hand sign alphab
 
 ## Features
 
-- **AI-Powered Recognition:** Recognizes alphabet letters from static hand sign images using a trained MobileNetV2 model.
+- **AI-Powered Recognition:** Recognizes BISINDO alphabet letters from static hand sign images using a trained MobileNetV2 model.
 - **Image Upload:** Allows users to select hand gesture photos from their devices.
 - **Camera Capture:** Enables users to take photos directly through their browsers.
 - **Top-3 Predictions:** Displays the three most likely matching letters along with their softmax probability scores.
+- **File Validation:** Supports JPG, JPEG, and PNG images with an 8 MB request size limit and rejects corrupted, empty, or unsupported files.
 - **Alphabet Guide:** Provides visual references for all 26 static hand sign alphabet letters.
 - **Interactive Interface:** Offers a simple and user-friendly experience for exploring hand sign recognition.
 
 ## How It Works
 
 1. **Upload or Capture:** Select a hand gesture image from your device or take a photo using your browser camera.
-2. **Image Processing:** The application prepares the image for model inference.
-3. **AI Prediction:** The trained MobileNetV2 model analyzes the hand gesture image and predicts the most likely matching alphabet letters.
-4. **View Results:** The application displays the top three predicted letters and their corresponding softmax probability scores.
+2. **File Validation:** The application validates the uploaded file format, size, and readability before processing.
+3. **Image Processing:** The application corrects image orientation, converts the image to RGB, resizes it to 224 × 224 pixels, and normalizes pixel values to the range [-1, 1].
+4. **AI Prediction:** The trained MobileNetV2 model analyzes the hand gesture image and predicts the most likely matching alphabet letters.
+5. **View Results:** The application displays the top three predicted letters and their corresponding softmax probability scores.
 
 ## Tech Stack
 
@@ -39,6 +42,7 @@ Mudrafy is an AI-powered web application that recognizes static hand sign alphab
 - **Frontend:** HTML, CSS, JavaScript
 - **Backend:** Flask
 - **Machine Learning:** TensorFlow and Keras
+- **Image Processing:** Pillow and NumPy
 - **Model Architecture:** MobileNetV2
 
 ## Preview
@@ -57,7 +61,7 @@ Mudrafy is an AI-powered web application that recognizes static hand sign alphab
 
 ## Demo Video
 
-Watch the demonstration video to see how the application recognizes BISINDO alphabet letters, displays prediction results, and validates uploaded file formats.
+Watch the demonstration video to see how the application recognizes BISINDO alphabet letters, displays prediction results, and validates uploaded files.
 
 The demonstration video is presented in Indonesian.
 
@@ -71,16 +75,16 @@ Follow these instructions to set up and run Mudrafy on your local machine.
 
 Make sure the following tools are installed:
 
-- Python 3.x
+- Python 3.x compatible with the dependencies in `requirements.txt`
 - pip
-- Git
+- Git (optional if downloading the project as a ZIP file)
 
 ### Installation
 
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/USERNAME/mudrafy.git
+   git clone https://github.com/KhairunnisaS/mudrafy.git
    ```
 
 2. Navigate to the project directory:
@@ -88,6 +92,8 @@ Make sure the following tools are installed:
    ```bash
    cd mudrafy
    ```
+
+   Alternatively, if you downloaded the project as a ZIP file, extract it and open the extracted project directory in your terminal. You can then proceed directly to step 3.
 
 3. Create a Python virtual environment:
 
@@ -115,7 +121,17 @@ Make sure the following tools are installed:
    pip install -r requirements.txt
    ```
 
-### Usage
+6. Ensure that the trained model and class metadata are available in the following locations:
+
+   ```text
+   model/
+   ├── best_model_bisindo.keras
+   └── class_names.json
+   ```
+
+   Both files are required to run the application. No additional model training is required if the trained model file is available.
+
+## Usage
 
 1. Start the Flask application:
 
@@ -123,7 +139,7 @@ Make sure the following tools are installed:
    python app.py
    ```
 
-2. Open your browser and visit the local address displayed in the terminal. For a typical Flask development setup, this is:
+2. Open your browser and visit:
 
    ```text
    http://127.0.0.1:5000
@@ -131,19 +147,36 @@ Make sure the following tools are installed:
 
 3. Choose an image from your device or capture a photo using your camera.
 4. Click the prediction button to start the recognition process.
-5. View the three predicted letters and their corresponding probability scores.
+5. View the predicted letter and the three highest softmax probability scores.
+
+Supported image formats are JPG, JPEG, and PNG. The application enforces an 8 MB request size limit and displays an error message when an uploaded file is invalid or corrupted.
 
 ## Model Information
 
 Mudrafy uses **MobileNetV2**, a convolutional neural network architecture designed for efficient image recognition.
 
-The trained model is saved in the Keras `.keras` format and is used to classify static hand sign alphabet images into 26 letter categories, from A to Z.
+The deployed model is Experiment 3 (E3) from Scenario A, which achieved a validation Macro-F1 score of 0.8805.
 
-For each input image, the model produces prediction scores. Mudrafy then displays the three letters with the highest softmax probability values.
+| Parameter | Description |
+|---|---|
+| Architecture | MobileNetV2 |
+| Deployed Model | E3 – Scenario A |
+| Validation Macro-F1 | 0.8805 |
+| Input Size | 224 × 224 × 3 |
+| Number of Classes | 26 (A–Z) |
+| Input Normalization | [-1, 1] |
+| Model Framework | TensorFlow / Keras |
+| Model Format | Keras (.keras) |
+| Model Path | `model/best_model_bisindo.keras` |
+| Class Metadata | `model/class_names.json` |
+
+Image preprocessing follows the MobileNetV2 preprocessing function used during model development.
+
+For each input image, the model produces prediction scores for all 26 alphabet classes. Mudrafy then displays the three letters with the highest softmax probability values.
 
 ## Limitations
 
-- Mudrafy recognizes static hand sign alphabet letters from individual images.
+- Mudrafy recognizes static BISINDO alphabet letters from individual images.
 - Only one hand gesture image is processed at a time.
 - The application does not support dynamic gestures or continuous sign language recognition.
 - It is not a complete sign language translation system.

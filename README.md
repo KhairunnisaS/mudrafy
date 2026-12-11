@@ -65,7 +65,7 @@ Watch the demonstration video to see how the application recognizes BISINDO alph
 
 The demonstration video is presented in Indonesian.
 
-[Watch the Demo Video](https://drive.google.com/file/d/11yBPT7ts0132csAzd95_DHR8KHN11tXp/view?usp=sharing)
+[Watch the Demo Video](https://drive.google.com/file/d/1Nk7moRLBTDUvotl4Qf80QHEyecG_1IU3/view?usp=sharing)
 
 ## Getting Started
 
